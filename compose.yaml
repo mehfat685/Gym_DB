@@ -1,0 +1,33 @@
+name: gymdb-project
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: LocalGymRoot2026!
+      MYSQL_DATABASE: GymDB
+    ports:
+      - "127.0.0.1:3317:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+
+  restore:
+    image: mysql:8.4
+    environment:
+       MYSQL_ROOT_PASSWORD: LocalRestore_2026!
+    ports:
+      - "127.0.0.1:3318:3306"
+
+    volumes:
+      - restore_data:/var/lib/mysql
+    healthcheck:
+       test:  ["CMD-SHELL","MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysql -uroot -e 'SELECT 1' >/dev/null 2>&1"]
+       interval: 5s
+       timeout: 5s
+       retries: 30
+       start_period: 30s
+
+volumes:
+  mysql_data:
+  restore_data:

@@ -1,0 +1,6 @@
+.venv/
+.idea/
+__pycache__/
+app/config.json
+.env
+backup/

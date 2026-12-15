@@ -1,0 +1,4 @@
+CREATE DATABASE IF NOT EXISTS GymDB;
+CREATE USER 'gym_view_owner'@'localhost'
+IDENTIFIED BY 'LocalGymOwner2026!'
+ACCOUNT LOCK;
